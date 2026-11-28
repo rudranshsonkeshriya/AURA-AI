@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE settings
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Audio recordings
+*.wav
+*.mp3
+
+# AI model weights
+*.pt
+*.bin
+*.safetensors
+*.gguf
+models/
+
+# Logs and temporary files
+*.log
+.cache/
+temp/
