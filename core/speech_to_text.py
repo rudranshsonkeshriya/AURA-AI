@@ -21,7 +21,7 @@ class SpeechToText:
             self.sample_rate * self.block_duration
         )
 
-        self.silence_threshold = 0.008
+        self.silence_threshold = 0.025
         self.silence_duration = 4.0
         self.max_recording_duration = 60
         self.start_timeout = 30
@@ -80,7 +80,12 @@ class SpeechToText:
                 volume = float(
                     np.sqrt(np.mean(chunk ** 2))
                 )
-
+                print(
+                    f"\r[MIC LEVEL] {volume:.4f} "
+                    f"| Threshold: {self.silence_threshold:.4f}",
+                    end="",
+                    flush=True
+                )
                 if not speech_started:
 
                     pre_buffer.append(chunk.copy())
@@ -138,6 +143,7 @@ class SpeechToText:
             audio,
             language=self.language,
             task="transcribe",
+            hotwords="AURA, GATE, GATE exam, preparation, Python, Java, C++, programming, artificial intelligence, machine learning, computer science, NVIDIA, CUDA, API, MCP",
             beam_size=5,
             temperature=0.0,
             condition_on_previous_text=False,

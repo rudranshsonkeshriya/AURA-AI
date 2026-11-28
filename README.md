@@ -1,479 +1,167 @@
-﻿
-
 # AURA AI
 
+### GPU-Accelerated Conversational AI Platform
 
+AURA is a conversational AI platform designed to combine GPU-accelerated speech recognition, local large language models, streaming voice synthesis, and intelligent conversation management.
 
-### GPU-Accelerated Conversational AI Platform with Agentic Intelligence and MCP Integration
+**Current Version:** v0.4.0
 
-
-
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-
-![CUDA](https://img.shields.io/badge/NVIDIA-CUDA-76B900)
-
-![Ollama](https://img.shields.io/badge/LLM-Ollama-black)
-
-![Version](https://img.shields.io/badge/Version-0.3.0-blue)
-
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
-
-
-
-## Overview
-
-
-
-AURA AI is a GPU-accelerated conversational AI platform designed to enable natural human-computer interaction through voice, multilingual speech recognition, local large language models, and intelligent agent-based automation.
-
-
-
-The project aims to integrate real-time conversational intelligence, contextual memory, Retrieval-Augmented Generation (RAG), and Model Context Protocol (MCP) into a unified AI assistant.
-
-
-
-AURA prioritizes local AI inference, privacy, modular architecture, and hardware-accelerated performance.
-
-
-
-> This project is currently under active development.
-
-
-
-## Key Features
-
-
-
-### Currently Implemented
-
-
+## Implemented Features
 
 - GPU-accelerated speech recognition using Faster Whisper.
-
-- Automatic speech detection and dynamic recording.
-
-- Configurable silence detection.
-
-- Automatic language identification.
-
-- Experimental English, Hindi, and Hinglish recognition.
-
-- Local LLM inference through Ollama.
-
-- Context-aware conversational memory.
-
-- Text-to-speech response generation.
-
-- NVIDIA CUDA acceleration.
-
-- CPU fallback for speech recognition.
-
-- Speech inference latency monitoring.
-
-- LLM token generation speed monitoring.
-
-- Modular Python architecture.
-
-
-
-### Upcoming Features
-
-
-
-- Real-time streaming speech recognition.
-
-- Voice interruption and barge-in support.
-
-- Agentic AI and intelligent tool execution.
-
-- Model Context Protocol (MCP) integration.
-
-- Retrieval-Augmented Generation (RAG).
-
-- Persistent conversational memory.
-
-- Multilingual neural text-to-speech.
-
-- FastAPI backend.
-
-- Interactive web dashboard.
-
-- GPU performance benchmarking.
-
-- Document processing and knowledge retrieval.
-
-
+- Local LLM inference using Gemma 3 4B and Ollama.
+- English, Hindi and Hinglish conversational support.
+- Dynamic microphone listening and silence detection.
+- Real-time LLM token streaming.
+- Sentence-level voice synthesis.
+- Concurrent audio synthesis and playback.
+- Neural text-to-speech using Edge TTS.
+- Consistent voice selection within responses.
+- Keyboard-based response interruption.
+- Active speech synthesis cancellation.
+- Short-term conversational memory.
+- Interrupted conversation memory rollback.
+- Performance monitoring and latency measurement.
+- Graceful shutdown.
 
 ## System Architecture
 
-
-
-```mermaid
-
-flowchart TD
-
-&#x20;   A[User Voice Input] --> B[Dynamic Audio Capture]
-
-&#x20;   B --> C[Voice Activity Detection]
-
-&#x20;   C --> D[Faster Whisper STT]
-
-&#x20;   D --> E[Conversational AI Brain]
-
-&#x20;   F[Conversation Memory] <--> E
-
-&#x20;   E --> G[Ollama Local LLM]
-
-&#x20;   G --> H[Response Generation]
-
-&#x20;   H --> I[Text to Speech]
-
-&#x20;   I --> J[Audio Output]
-
-```
-
-
+User Voice → Faster Whisper → Gemma 3 → Token Streaming → Sentence Buffer → Neural TTS → Audio Playback
 
 ## Technology Stack
 
-
-
 | Component | Technology |
-
 |---|---|
-
 | Programming Language | Python 3.11 |
-
-| Speech Recognition | Faster Whisper |
-
-| AI Inference Engine | CTranslate2 |
-
 | GPU Acceleration | NVIDIA CUDA |
-
-| Large Language Model | Qwen 2.5 3B |
-
+| Speech Recognition | Faster Whisper Medium |
+| Inference Engine | CTranslate2 |
+| Large Language Model | Gemma 3 4B |
 | LLM Runtime | Ollama |
-
-| Audio Processing | SoundDevice, NumPy, SciPy |
-
-| Text-to-Speech | pyttsx3 |
-
-| Backend - Planned | FastAPI |
-
-| Agent Integration - Planned | MCP |
-
+| Speech Synthesis | Edge Neural TTS |
+| Audio Playback | Pygame |
+| Audio Capture | SoundDevice |
+| Concurrency | Threading, Asyncio, Queues |
 | Version Control | Git and GitHub |
 
-| Development Environment | PyCharm |
+## Performance Benchmarks
 
+Tested on NVIDIA GeForce RTX 4050 Laptop GPU with 6 GB VRAM and 16 GB system RAM.
 
+| Metric | Observed Performance |
+|---|---|
+| Average speech recognition latency | 1.26 seconds |
+| Average first token latency | 2.39 seconds |
+| Average LLM generation speed | 40.34 tokens/sec |
+| Model warmup time | 2.056 seconds |
+| First audio latency | 3.85–8.31 seconds |
+| Successful sentence syntheses | 7 |
+| Failed sentence syntheses | 0 |
 
-## Project Structure
-
-
-
-```text
-
-AURA-AI/
-
-|
-
-|-- core/
-
-|   |-- __init__.py
-
-|   |-- brain.py
-
-|   |-- speech_to_text.py
-
-|   |-- text_to_speech.py
-
-|
-
-|-- main.py
-
-|-- test_mic.py
-
-|-- requirements.txt
-
-|-- .gitignore
-
-|-- README.md
-
-```
-
-
-
-## Hardware Environment
-
-
-
-The project is being developed and tested on:
-
-
-
-- NVIDIA GeForce RTX 4050 Laptop GPU
-
-- 6 GB dedicated GPU memory
-
-- AMD Ryzen 7 processor
-
-- 16 GB RAM
-
-- Windows 11
-
-- Python 3.11
-
-
+These measurements represent a limited integration test and are not guaranteed performance figures. First audio latency is measured from response generation start, excluding speech recognition and recording.
 
 ## Installation
 
+### Prerequisites
 
+- Python 3.11
+- Ollama
+- Compatible NVIDIA GPU and drivers
+- Compatible CUDA and cuDNN runtime libraries
+- Microphone and speakers
+- Internet connection for Edge TTS
 
-### 1. Clone the repository
-
-
+Clone the repository:
 
 ```bash
-
 git clone https://github.com/rudranshsonkeshriya/AURA-AI.git
-
 cd AURA-AI
-
 ```
 
-
-
-### 2. Create a virtual environment
-
-
+Create a virtual environment:
 
 ```powershell
-
 py -3.11 -m venv .venv
-
 ```
 
-
-
-### 3. Install dependencies
-
-
+Install dependencies:
 
 ```powershell
-
-.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
-
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-
-
-### 4. Install Ollama
-
-
-
-Download Ollama from:
-
-
-
-https://ollama.com/download
-
-
-
-### 5. Download the language model
-
-
+Download the language model:
 
 ```bash
-
-ollama pull qwen2.5:3b
-
+ollama pull gemma3:4b
 ```
 
-
-
-### 6. Launch AURA
-
-
+## Running AURA
 
 ```powershell
-
-.\\.venv\\Scripts\\python.exe main.py
-
+.\.venv\Scripts\python.exe main.py
 ```
 
+Press SPACE to interrupt an active response.
 
+Say "clear memory" to reset conversation history.
 
-Whisper model files are downloaded automatically during the first initialization.
+Say "exit" to shut down AURA.
 
+## Project Structure
 
-
-GPU inference requires compatible NVIDIA drivers and CUDA/cuDNN runtime libraries.
-
-
-
-## Voice Commands
-
-
-
-| Command | Function |
-
-|---|---|
-
-| Clear memory | Clears conversation history |
-
-| Stop AURA | Terminates the assistant |
-
-| Goodbye | Ends the conversation |
-
-| Exit | Shuts down the application |
-
-
-
-## Performance Monitoring
-
-
-
-AURA currently monitors:
-
-
-
-- Speech recognition latency
-
-- Recording duration
-
-- Real-time factor
-
-- Language detection confidence
-
-- LLM response generation latency
-
-- Token generation speed
-
-- Conversation history size
-
-
-
-Formal performance benchmarks will be published after model optimization and controlled testing.
-
-
+```text
+AURA-AI/
+├── core/
+│   ├── __init__.py
+│   ├── brain.py
+│   ├── speech_to_text.py
+│   ├── text_to_speech.py
+│   ├── streaming_tts.py
+│   └── sentence_buffer.py
+├── tests/
+├── benchmarks/
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Development Roadmap
 
-
-
-- [x] Project initialization
-
-- [x] Python virtual environment
-
-- [x] Text-to-speech engine
-
-- [x] GPU-accelerated speech recognition
-
-- [x] Local LLM integration
-
-- [x] Conversational memory
-
-- [x] Dynamic listening engine
-
-- [x] Performance monitoring
-
-- [ ] Multilingual model optimization
-
-- [ ] Streaming audio pipeline
-
-- [ ] Voice interruption handling
-
-- [ ] Agentic intelligence
-
-- [ ] MCP server integration
-
+- [x] GPU-accelerated speech recognition and local LLM integration
+- [x] Streaming voice pipeline and keyboard interruption
+- [ ] Agentic intelligence and tool calling
+- [ ] Model Context Protocol integration
 - [ ] Retrieval-Augmented Generation
-
 - [ ] Persistent memory
-
 - [ ] FastAPI backend
-
-- [ ] Interactive frontend
-
-- [ ] Comprehensive benchmarking
-
-- [ ] Stable release
-
-
+- [ ] Interactive frontend dashboard
+- [ ] Advanced voice activity detection
+- [ ] Automatic voice-based interruption
+- [ ] Performance optimization
 
 ## Current Limitations
 
-
-
-- Hindi and Hinglish transcription accuracy requires further optimization.
-
-- Speech detection currently uses an amplitude-based approach.
-
-- Speech recognition is performed after recording rather than through continuous streaming.
-
-- Conversation memory is temporary and session-based.
-
-- Text-to-speech quality depends on installed system voices.
-
-- GPU memory limitations may affect larger AI models.
-
-- Agentic AI, MCP, and RAG integration are planned but not yet implemented.
-
-
-
-## Project Objectives
-
-
-
-AURA aims to explore practical applications of:
-
-
-
-- Generative AI
-
-- Agentic AI
-
-- Natural Language Processing
-
-- GPU-accelerated computing
-
-- Large Language Models
-
-- Conversational AI
-
-- Model Context Protocol
-
-- AI systems engineering
-
-
+- Neural speech synthesis requires internet connectivity.
+- Generated response text is sent to the external TTS service.
+- Multilingual speech recognition and response language selection require further refinement.
+- Conversation memory is currently session-based.
+- Audio synthesis latency varies with network conditions.
+- Long responses may be truncated by generation limits.
+- Automatic voice-based interruption is not yet implemented.
+- Clean-environment installation and broader performance testing remain pending.
 
 ## Author
 
+Rudransh Sonkeshriya
 
-
-**Rudransh Sonkeshriya**
-
-
-
-B.Tech - Computer Science and Engineering
-
-
+B.Tech Computer Science and Engineering
 
 GitHub: https://github.com/rudranshsonkeshriya
 
-
-
 ## Project Status
 
+Actively under development — v0.4.0.
 
-
-**Version 0.3.0 | Active Development**
-
-
-
-AURA is being developed incrementally as a modular AI platform, with a focus on intelligent automation, local inference, and efficient conversational interaction.
-
-
-
-
+AURA aims to evolve into a GPU-accelerated conversational AI platform with agentic intelligence, MCP integration, knowledge retrieval and intelligent task execution.

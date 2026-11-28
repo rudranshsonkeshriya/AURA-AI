@@ -1,23 +1,31 @@
 
-from core.text_to_speech import TextToSpeech
+import time
+import keyboard
+
 from core.speech_to_text import SpeechToText
 from core.brain import AURABrain
-import time
+from core.streaming_tts import StreamingTTS
 
 
 def main():
 
-    print("=" * 55)
+    print("=" * 60)
     print("AURA AI - Intelligent Voice Assistant")
-    print("Version: 0.3.0")
-    print("=" * 55)
+    print("Version: 0.4.0")
+    print("GPU-Accelerated Streaming Voice Pipeline")
+    print("=" * 60)
 
-    tts = TextToSpeech()
     stt = SpeechToText()
     brain = AURABrain()
+    streaming_tts = StreamingTTS()
 
-    tts.speak(
-        "Hello, I am AURA. All systems are operational. "
+    print("\n[SYSTEM] All components initialized.")
+    print("[SYSTEM] Press SPACE to interrupt responses.")
+    print("[SYSTEM] Say 'exit' to close AURA.")
+
+    streaming_tts.tts.speak(
+        "Hello, I am AURA. "
+        "All systems are operational. "
         "How can I assist you today?"
     )
 
@@ -28,7 +36,9 @@ def main():
             user_input = stt.listen()
 
             if not user_input:
+
                 print("[SYSTEM] No speech detected.")
+
                 continue
 
             command = user_input.lower().strip(" .!?")
@@ -40,36 +50,149 @@ def main():
                 "stop aura",
                 "shutdown"
             ]:
-                tts.speak("Goodbye. Have a wonderful day.")
+
+                streaming_tts.tts.speak(
+                    "Goodbye. Have a wonderful day."
+                )
+
                 break
 
             if command == "clear memory":
+
                 brain.clear_memory()
-                tts.speak("Conversation memory cleared.")
+
+                streaming_tts.tts.speak(
+                    "Conversation memory cleared."
+                )
+
                 continue
 
-            start_time = time.perf_counter()
+            # Preserve memory before starting a response.
 
-            answer = brain.think(user_input)
+            previous_history = brain.history.copy()
 
-            response_time = time.perf_counter() - start_time
+            response_start = time.perf_counter()
 
-            print(f"[RESPONSE GENERATION TIME] {response_time:.2f}s")
+            streaming_tts.start()
 
-            tts.speak(answer)
+            hotkey = None
+
+            answer = ""
+
+            try:
+
+                hotkey = keyboard.add_hotkey(
+                    "space",
+                    streaming_tts.interrupt
+                )
+
+                print("\n[SYSTEM] Generating response...")
+                print("[SYSTEM] Press SPACE to interrupt.")
+
+                answer = brain.think_stream(
+
+                    user_input=user_input,
+
+                    on_sentence=streaming_tts.add_sentence,
+
+                    interrupt_event=(
+                        streaming_tts.interrupt_event
+                    )
+
+                )
+
+                print(
+                    "\n[SYSTEM] Waiting for audio playback..."
+                )
+
+                streaming_tts.wait_until_done()
+
+            except KeyboardInterrupt:
+
+                streaming_tts.interrupt()
+
+                raise
+
+            except Exception as error:
+
+                print(f"[PIPELINE ERROR] {error}")
+
+                streaming_tts.interrupt()
+
+            finally:
+
+                if hotkey is not None:
+
+                    keyboard.remove_hotkey(hotkey)
+
+                streaming_tts.shutdown()
+
+                # Restore memory if generation or playback
+                # was interrupted.
+
+                if streaming_tts.interrupt_event.is_set():
+
+                    brain.history = previous_history
+
+                    print(
+                        "[MEMORY] Interrupted exchange removed."
+                    )
+
+            total_time = (
+                time.perf_counter() - response_start
+            )
+
+            print("\n" + "=" * 60)
+
+            print("[PIPELINE METRICS]")
+
+            if streaming_tts.first_audio_time is not None:
+
+                print(
+                    f"[FIRST AUDIO LATENCY] "
+                    f"{streaming_tts.first_audio_time:.3f}s"
+                )
+
+            print(
+                f"[TOTAL RESPONSE TIME] "
+                f"{total_time:.3f}s"
+            )
+
+            print(
+                f"[MEMORY EXCHANGES] "
+                f"{len(brain.history) // 2}"
+            )
+
+            if streaming_tts.interrupt_event.is_set():
+
+                print("[STATUS] Response interrupted.")
+
+            elif answer:
+
+                print("[STATUS] Response completed.")
+
+                print(f"\nAURA: {answer}")
+
+            else:
+
+                print("[STATUS] No complete response.")
+
+            print("=" * 60)
 
     except KeyboardInterrupt:
 
         print("\n[SYSTEM] Shutdown requested.")
-        tts.speak("Shutting down. Goodbye.")
 
     finally:
+
+        if streaming_tts.running:
+
+            streaming_tts.interrupt()
+            streaming_tts.shutdown()
 
         print("[SYSTEM] AURA stopped successfully.")
 
 
 if __name__ == "__main__":
+
     main()
-
-
-

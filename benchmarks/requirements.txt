@@ -1,0 +1,5 @@
+# Optional dependencies for experimental benchmarks
+kokoro
+soundfile
+torch
+pyttsx3
