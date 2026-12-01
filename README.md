@@ -165,3 +165,62 @@ GitHub: https://github.com/rudranshsonkeshriya
 Actively under development — v0.4.0.
 
 AURA aims to evolve into a GPU-accelerated conversational AI platform with agentic intelligence, MCP integration, knowledge retrieval and intelligent task execution.
+
+## Version 0.6.0 — Agentic Intelligence, MCP, RAG and Persistent Memory
+
+### Agentic Intelligence
+- Structured LLM-based intent routing.
+- Dynamic tool registry with 10 registered tools.
+- Pydantic-based argument validation.
+- Confirmation-gated sensitive operations.
+- Tool execution and latency monitoring.
+
+### Model Context Protocol (MCP)
+- Custom MCP filesystem server.
+- Dynamic tool discovery.
+- Restricted workspace access.
+- File listing and reading.
+- Workspace permission monitoring.
+- File creation gated behind confirmation.
+
+### Retrieval-Augmented Generation (RAG)
+- Local document indexing using SQLite FTS5.
+- BM25-based lexical retrieval.
+- Document chunking and overlapping context.
+- Source-grounded response generation.
+- Dynamic knowledge base refresh.
+- TXT and Markdown document support.
+
+### Persistent Memory
+- SQLite-based conversation storage.
+- Automatic memory restoration on startup.
+- Recent conversation context for LLM inference.
+- Timestamped conversation records.
+- Interrupted response exclusion.
+- Voice-controlled memory statistics and deletion.
+
+### Current Architecture
+User Voice
+    -> GPU-Accelerated Whisper
+    -> Intelligent Agent Router
+    -> Native Tools / MCP / RAG / Conversation Memory
+    -> Gemma 3:4B
+    -> Streaming Neural TTS
+    -> Persistent Conversation Storage
+
+### Current Limitations
+- Conversation context is limited to five recent exchanges.
+- Persistent memory is stored locally without encryption.
+- RAG currently uses lexical rather than vector retrieval.
+- Tool routing is LLM-based and may occasionally misclassify requests.
+- Interactive approval for file creation is not yet implemented.
+- Edge Neural TTS requires internet connectivity.
+- Response interruption currently uses a keyboard hotkey.
+
+### Upcoming Features
+- FastAPI backend and REST APIs.
+- Interactive web dashboard.
+- Live conversation interface.
+- Hardware monitoring dashboard.
+- Custom-trained ML intent classifier.
+- Model evaluation and inference optimization.

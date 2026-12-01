@@ -30,3 +30,10 @@ models/
 *.log
 .cache/
 temp/
+# Private AURA workspace
+workspace/
+# Private AURA workspace
+workspace/
+
+# Local AURA databases
+data/
